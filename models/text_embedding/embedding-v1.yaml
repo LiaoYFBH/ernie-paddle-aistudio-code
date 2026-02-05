@@ -1,0 +1,14 @@
+model: embedding-v1
+label:
+  en_US: Embedding-V1
+  zh_Hans: Embedding-V1
+model_type: text-embedding
+features: []
+model_properties:
+  context_size: 384
+  max_chunks: 16
+pricing:
+  input: '0'
+  output: '0'
+  unit: '0.001'
+  currency: RMB

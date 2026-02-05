@@ -1,0 +1,49 @@
+provider: ernie-paddle-aistudio-api
+label:
+  en_US: ERNIE PaddlePaddle AI Studio
+  zh_Hans: 文心飞桨星河社区
+description:
+  en_US: The LLM API service provided by Star River Community offers developers a suite of foundational APIs that deliver capabilities of large language models like ERNIE. These services can be called directly using the native OpenAI Python SDK.
+  zh_Hans: 星河社区提供的大模型 API 是为开发者提供的一套基础的大模型 API 服务，提供文心等大模型能力，可以直接使用原生的 openai-python SDK来调用文心等大模型服务。
+icon_small:
+  en_US: icon_small.svg
+icon_large:
+  en_US: icon_large.svg
+background: "#FFFFFF"
+help:
+  title:
+    en_US: Get your Access Token from AI Studio
+    zh_Hans: 从星河社区获取访问令牌
+  url:
+    en_US: https://aistudio.baidu.com/account/accessToken
+supported_model_types:
+  - llm
+  - text-embedding
+configurate_methods:
+  - predefined-model
+provider_credential_schema:
+  credential_form_schemas:
+    - variable: ai_studio_access_token
+      label:
+        en_US: Access Token
+        zh_Hans: 访问令牌
+      type: secret-input
+      required: true
+      placeholder:
+        en_US: Enter your AI Studio Access Token
+        zh_Hans: 在此输入您的文心飞桨星河社区访问令牌
+models:
+  llm:
+    predefined:
+      - "models/llm/*.yaml"
+    position: "models/llm/_position.yaml"
+  text_embedding:
+    predefined:
+      - "models/text_embedding/*.yaml"
+    position: "models/text_embedding/_position.yaml"
+extra:
+  python:
+    provider_source: provider/ernie-paddle-aistudio-api.py
+    model_sources:
+      - models/llm/llm.py
+      - models/text_embedding/embedding.py
